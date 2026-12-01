@@ -34,7 +34,7 @@ class BackendIntegrationTest {
         context.getSharedPreferences("backend_session",0).edit().clear().commit()
         context.getSharedPreferences("cravewallet",0).edit().clear().commit()
         server=MockWebServer();server.start()
-        api=BackendApi(context);api.configure(server.url("/").toString())
+        api=BackendApi(context, TestSessionCipher);api.configure(server.url("/").toString())
     }
     @After fun close() {server.shutdown()}
 
@@ -45,7 +45,7 @@ class BackendIntegrationTest {
         assertNull(registered.getHeader("Authorization"))
         assertEquals("Example123",JSONObject(registered.body.readUtf8()).getString("password"))
         assertTrue(api.hasSession)
-        assertEquals("demo@example.com",BackendApi(context).email)
+        assertEquals("demo@example.com",BackendApi(context, TestSessionCipher).email)
         assertFalse(context.getSharedPreferences("backend_session",0).all.containsValue("Example123"))
         server.enqueue(response("",204));api.logout()
         assertEquals("Bearer access-1",server.takeRequest().getHeader("Authorization"));assertFalse(api.hasSession)
@@ -102,7 +102,7 @@ class BackendIntegrationTest {
                 else -> response("""{"rate":3.5,"updatedAt":"2026-10-08T12:00:00Z","attributionUrl":"https://www.exchangerate-api.com"}""")
             }
         }
-        val repo=Repository(context);repo.authenticate("demo@example.com","Example123",false)
+        val repo=Repository(context, BackendApi(context, TestSessionCipher));repo.authenticate("demo@example.com","Example123",false)
         assertTrue(repo.current.backendMode);assertFalse(repo.current.profile.premium)
         assertEquals(listOf("remote-id"),repo.current.subscriptions.map {it.id})
         assertEquals(LocalDate.of(2026,1,1),repo.current.subscriptions.single().nextCharge)
@@ -121,11 +121,11 @@ class BackendIntegrationTest {
                 else -> response("{}",503)
             }
         }
-        val repo=Repository(context);repo.authenticate("demo@example.com","Example123",false)
+        val repo=Repository(context, BackendApi(context, TestSessionCipher));repo.authenticate("demo@example.com","Example123",false)
         assertFalse(repo.current.conversionAvailable)
         assertTrue(repo.current.monthlyTotal.isNaN())
         assertEquals(9.99,repo.current.subscriptions.single().amount,0.001)
-        val restarted=Repository(context)
+        val restarted=Repository(context, BackendApi(context, TestSessionCipher))
         assertTrue(restarted.current.rates.usd.isNaN())
         assertEquals("usd-id",restarted.current.subscriptions.single().id)
     }
@@ -134,7 +134,7 @@ class BackendIntegrationTest {
         server.enqueue(response(auth()))
         api.authenticate("demo@example.com", "Example123", false)
         server.takeRequest()
-        val repo = Repository(context)
+        val repo = Repository(context, BackendApi(context, TestSessionCipher))
         val checkoutUrl = "https://www.mercadopago.com.pe/subscriptions/checkout?preapproval_id=test"
         val configurationError = "Falta configurar el acceso, webhook o retorno HTTPS de Mercado Pago."
         server.enqueue(response(JSONObject().put("detail", configurationError).toString(), 503))
@@ -173,7 +173,7 @@ class BackendIntegrationTest {
     @Test fun realBackendRoundTrip() = runBlocking {
         val url=System.getenv("CRAVE_LIVE_BACKEND")
         Assume.assumeTrue(!url.isNullOrBlank())
-        val repo=Repository(context);repo.api.configure(url!!)
+        val repo=Repository(context, BackendApi(context, TestSessionCipher));repo.api.configure(url!!)
         val email="mobile-${UUID.randomUUID()}@example.com"
         repo.authenticate(email,"Integration2026",true)
         val date=LocalDate.now(ZoneId.of("America/Lima")).plusMonths(1)

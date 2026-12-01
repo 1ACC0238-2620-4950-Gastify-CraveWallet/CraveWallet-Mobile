@@ -2,7 +2,6 @@ package com.cravewallet.app.ui
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import com.cravewallet.app.CraveApplication
 import com.cravewallet.app.MainActivity
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
@@ -15,7 +14,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk=[35],application=CraveApplication::class)
+@Config(sdk=[35],application=TestCraveApplication::class)
 @LooperMode(LooperMode.Mode.PAUSED)
 class AppConnectionUiTest {
     @get:Rule val compose=createAndroidComposeRule<MainActivity>()

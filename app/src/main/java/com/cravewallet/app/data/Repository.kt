@@ -19,8 +19,7 @@ import java.util.UUID
 enum class AccessMode { SIGNED_OUT, CONNECTED, DEMO }
 
 /** The backend keeps subscriptions and totals; the phone keeps notes and preferences per account. */
-class Repository(private val context: Context) {
-    val api = BackendApi(context)
+class Repository(private val context: Context, val api: BackendApi = BackendApi(context)) {
     private val _access = MutableStateFlow(if (api.hasSession) AccessMode.CONNECTED else AccessMode.SIGNED_OUT)
     val access = _access.asStateFlow()
     val connected get() = _access.value == AccessMode.CONNECTED
