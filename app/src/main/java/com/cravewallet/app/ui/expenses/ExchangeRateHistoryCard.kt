@@ -33,16 +33,15 @@ import com.cravewallet.app.R
 import com.cravewallet.app.data.ConversionCycle
 import com.cravewallet.app.data.ExchangeRateHistory
 import com.cravewallet.app.data.ExchangeRateVariation
+import com.cravewallet.app.data.Fmt
 import com.cravewallet.app.data.RateDirection
 import java.math.BigDecimal
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
-import java.util.Currency
 import java.util.Locale
 
-private const val PEN_CURRENCY_CODE = "PEN"
 
 object ExchangeRateHistoryCardTags {
     const val ROOT = "fx_history_card"
@@ -258,8 +257,8 @@ private fun CycleRow(
     val formattedRate = remember(cycle.rate, locale) {
         formatExchangeRate(cycle.rate, locale)
     }
-    val formattedAmount = remember(cycle.amountPen, locale) {
-        formatPenAmount(cycle.amountPen, locale)
+    val formattedAmount = remember(cycle.amountPen) {
+        formatPenAmount(cycle.amountPen)
     }
     val cycleDescription = remember(resources, formattedDate, formattedRate, formattedAmount) {
         formatCycleContentDescription(resources, formattedDate, formattedRate, formattedAmount)
@@ -324,14 +323,8 @@ private fun formatExchangeRate(rate: BigDecimal, locale: Locale): String {
     return formatter.format(rate)
 }
 
-private fun formatPenAmount(amountPen: BigDecimal, locale: Locale): String {
-    val formatter = NumberFormat.getCurrencyInstance(locale).apply {
-        currency = Currency.getInstance(PEN_CURRENCY_CODE)
-        minimumFractionDigits = 2
-        maximumFractionDigits = 2
-    }
-    return formatter.format(amountPen)
-}
+/** Soles keep the "S/ 1,234.56" form used everywhere else in the app, in both languages. */
+private fun formatPenAmount(amountPen: BigDecimal): String = Fmt.pen(amountPen.toDouble())
 
 private fun formatPercentMagnitude(percentChange: BigDecimal, locale: Locale): String {
     val formatter = NumberFormat.getPercentInstance(locale).apply {
