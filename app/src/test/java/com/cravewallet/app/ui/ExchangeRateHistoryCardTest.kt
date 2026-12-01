@@ -120,10 +120,12 @@ class ExchangeRateHistoryCardTest {
             .assertExists()
             .assertTextContains(formatEnglishDate(cycleOne.billingDate), substring = true)
             .assertTextContains("3.785", substring = true)
+            .assertTextContains("S/ 151.40", substring = true)
         compose.onNodeWithTag(ExchangeRateHistoryCardTags.cycle(1))
             .assertExists()
             .assertTextContains(formatEnglishDate(cycleTwo.billingDate), substring = true)
             .assertTextContains("3.694", substring = true)
+            .assertTextContains("S/ 147.76", substring = true)
 
         compose.onNodeWithTag(ExchangeRateHistoryCardTags.LOADING).assertDoesNotExist()
         compose.onNodeWithTag(ExchangeRateHistoryCardTags.EMPTY).assertDoesNotExist()
