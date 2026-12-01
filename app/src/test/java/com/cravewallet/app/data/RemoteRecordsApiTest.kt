@@ -27,7 +27,7 @@ class RemoteRecordsApiTest {
         context.getSharedPreferences("backend_session", 0).edit().clear().commit()
         server = MockWebServer()
         server.start()
-        val transport = BackendApi(context)
+        val transport = BackendApi(context, TestSessionCipher)
         transport.configure(server.url("/").toString())
         server.enqueue(json("""{"accessToken":"records-token","refreshToken":"refresh","user":{"email":"records@example.com"}}"""))
         transport.authenticate("records@example.com", "Test12345", false)
