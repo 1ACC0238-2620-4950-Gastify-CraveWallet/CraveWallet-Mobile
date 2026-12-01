@@ -259,9 +259,14 @@ fun DetailScreen(id: String, state: AppState, vm: AppViewModel, actions: AppActi
     }
 
     if (confirmCancel) {
+        // US35: the saving is the next charge in soles; it is only an estimate because the provider decides.
+        val saving = state.pen(sub)
+        val savingText = if (saving.isFinite()) stringResource(R.string.detail_confirm_cancel_saving, Fmt.pen(saving, context))
+            else stringResource(R.string.detail_confirm_cancel_saving_unknown)
         ConfirmDialog(
             title = stringResource(R.string.detail_confirm_cancel_title, sub.name),
-            body = stringResource(R.string.detail_confirm_cancel_body, sub.name),
+            body = savingText + "\n\n" + stringResource(R.string.detail_confirm_cancel_body, sub.name) + "\n\n" +
+                stringResource(R.string.detail_confirm_cancel_disclaimer),
             confirm = stringResource(R.string.detail_cancel_btn),
             dismiss = stringResource(R.string.common_back),
             onConfirm = {

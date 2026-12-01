@@ -514,4 +514,15 @@
     <string name="fx_history_variation_cd_unchanged">Exchange rate unchanged at %1$s</string>
     <string name="fx_history_rate_label">Rate: %1$s</string>
     <string name="fx_history_cycle_cd">Billing date %1$s, exchange rate %2$s, amount %3$s</string>
+    <string name="delivery_near_limit">You have used at least 80 % of your monthly delivery budget.</string>
+    <string name="delivery_merchant_hint">Pick a frequent place or type a new one</string>
+    <string name="delivery_weekly_title">Last four weeks</string>
+    <string name="delivery_week_of">Week of %1$s</string>
+    <string name="delivery_weekly_empty">Log expenses in at least two different weeks to compare them.</string>
+    <string name="detail_confirm_cancel_saving">Estimated potential saving for this cycle: %1$s</string>
+    <string name="detail_confirm_cancel_saving_unknown">The saving in soles will be shown when an exchange rate is available.</string>
+    <string name="detail_confirm_cancel_disclaimer">Marking it as cancelled in CraveWallet does not cancel the service with its provider and does not confirm a real saving.</string>
+    <string name="profile_currency_dialog_body">Peruvian sol (PEN) is selected. The dashboard and the currency conversion use soles as their base.</string>
+    <string name="profile_currency_confirm">Confirm</string>
+    <string name="profile_currency_confirmed">Reference currency confirmed.</string>
 </resources>

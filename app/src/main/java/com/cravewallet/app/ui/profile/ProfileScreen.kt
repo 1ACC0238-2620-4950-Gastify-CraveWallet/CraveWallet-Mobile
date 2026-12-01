@@ -58,7 +58,7 @@ import com.cravewallet.app.ui.theme.SurfaceVariant
 import java.time.LocalDate
 import java.time.ZoneId
 
-private enum class ProfileDialog { RATE, ACCOUNT, PREMIUM_CANCEL, PRIVACY, RESET, EMPTY }
+private enum class ProfileDialog { CURRENCY, RATE, ACCOUNT, PREMIUM_CANCEL, PRIVACY, RESET, EMPTY }
 
 /** P1 · Profile. */
 @Composable
@@ -120,13 +120,7 @@ fun ProfileScreen(state: AppState, vm: AppViewModel, actions: AppActions) {
                     stringResource(R.string.profile_row_ref_currency),
                     subtitle = stringResource(R.string.profile_row_ref_currency_sub),
                     icon = R.drawable.ic_currency_exchange,
-                    onClick = {
-                        actions.snack(
-                            resources.getString(
-                                if (state.backendMode) R.string.profile_snack_currency_remote else R.string.profile_snack_currency_local
-                            )
-                        )
-                    },
+                    onClick = { dialog = ProfileDialog.CURRENCY },
                 )
                 RowDivider()
                 ListRow(
@@ -219,6 +213,21 @@ fun ProfileScreen(state: AppState, vm: AppViewModel, actions: AppActions) {
     }
 
     when (dialog) {
+        // US03: PEN is preselected; confirming it stores it in the account when connected.
+        ProfileDialog.CURRENCY -> ConfirmDialog(
+            title = stringResource(R.string.profile_row_ref_currency),
+            body = stringResource(R.string.profile_currency_dialog_body) + "\n\n" + stringResource(
+                if (state.backendMode) R.string.profile_snack_currency_remote else R.string.profile_snack_currency_local
+            ),
+            confirm = stringResource(R.string.profile_currency_confirm),
+            dismiss = stringResource(R.string.common_back),
+            destructive = false,
+            onConfirm = {
+                dialog = null
+                vm.confirmReferenceCurrency { actions.snack(resources.getString(R.string.profile_currency_confirmed)) }
+            },
+            onDismiss = { dialog = null },
+        )
         ProfileDialog.RATE -> RateDialog(state, vm, actions) { dialog = null }
         ProfileDialog.ACCOUNT -> AccountDialog(
             state.profile,
