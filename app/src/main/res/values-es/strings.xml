@@ -514,4 +514,15 @@
     <string name="fx_history_variation_cd_unchanged">El tipo de cambio se mantuvo sin cambios en %1$s</string>
     <string name="fx_history_rate_label">Tipo de cambio: %1$s</string>
     <string name="fx_history_cycle_cd">Fecha de facturación %1$s, tipo de cambio %2$s, monto %3$s</string>
+    <string name="delivery_near_limit">Ya usaste al menos el 80 % de tu presupuesto mensual de delivery.</string>
+    <string name="delivery_merchant_hint">Elige un comercio frecuente o escribe uno nuevo</string>
+    <string name="delivery_weekly_title">Últimas cuatro semanas</string>
+    <string name="delivery_week_of">Semana del %1$s</string>
+    <string name="delivery_weekly_empty">Registra gastos en al menos dos semanas distintas para compararlas.</string>
+    <string name="detail_confirm_cancel_saving">Ahorro potencial estimado para este ciclo: %1$s</string>
+    <string name="detail_confirm_cancel_saving_unknown">El ahorro en soles se mostrará cuando haya un tipo de cambio disponible.</string>
+    <string name="detail_confirm_cancel_disclaimer">Marcarla como cancelada en CraveWallet no cancela el servicio con su proveedor ni confirma un ahorro real.</string>
+    <string name="profile_currency_dialog_body">El sol peruano (PEN) está seleccionado. El Dashboard y la conversión de divisas usan el sol como base.</string>
+    <string name="profile_currency_confirm">Confirmar</string>
+    <string name="profile_currency_confirmed">Moneda de referencia confirmada.</string>
 </resources>

@@ -214,6 +214,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         onSuccess()
     }
 
+    /** US03: confirms PEN as the reference currency; the account stores it when connected. */
+    fun confirmReferenceCurrency(onSuccess: () -> Unit) = operation {
+        if (connected) backendRequest("PATCH", "/api/v1/users/me", org.json.JSONObject().put("referenceCurrency", "PEN"))
+        onSuccess()
+    }
+
     fun setProfile(profile: Profile) { if(connected) _error.value=context.getString(R.string.err_profile_edit_unavailable) else repo.setProfile(profile) }
 
     fun setUsdRate(rate: Double) { if(!connected) repo.setRates(repo.current.rates.copy(usd=rate,updatedAt=LocalDateTime.now())) }
